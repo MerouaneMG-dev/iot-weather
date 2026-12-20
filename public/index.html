@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IoT Weather Monitoring</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>🌦️ IoT Weather Monitoring</h1>
+      <p>Station de mesure : Alger (36.75, 3.06)</p>
+    </header>
+
+    <main>
+      <!-- Lecture actuelle -->
+      <section class="card">
+        <h2>Lecture actuelle</h2>
+        <div class="current-values">
+          <div class="value-box">
+            <span class="label">🌡️ Température</span>
+            <span id="current-temp" class="value">--</span>
+          </div>
+          <div class="value-box">
+            <span class="label">💧 Humidité</span>
+            <span id="current-hum" class="value">--</span>
+          </div>
+        </div>
+        <p id="current-time" class="muted">Aucune lecture</p>
+        <button id="fetch-btn">Fetch Now</button>
+        <p id="message" class="message"></p>
+      </section>
+
+      <!-- Dernières 24h -->
+      <section class="card">
+        <h2>Dernières 24 heures</h2>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Date et heure</th>
+                <th>Température (°C)</th>
+                <th>Humidité (%)</th>
+              </tr>
+            </thead>
+            <tbody id="last24-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Toutes les lectures -->
+      <section class="card">
+        <h2>Toutes les lectures stockées</h2>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Date et heure</th>
+                <th>Température (°C)</th>
+                <th>Humidité (%)</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="all-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
